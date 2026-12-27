@@ -1168,7 +1168,7 @@ void FAssetEditor_MounteaDialogueGraph::PasteNodes()
 	TSharedPtr<SGraphEditor> CurrentGraphEditor = GetCurrGraphEditor();
 	if (CurrentGraphEditor.IsValid())
 	{
-		PasteNodesHere(CurrentGraphEditor->GetPasteLocation2f());
+		PasteNodesHere(FVector2f(CurrentGraphEditor->GetPasteLocation()));
 	}
 }
 

@@ -147,14 +147,14 @@ void SEdNode_MounteaDialogueGraphNode::OnMouseLeave(const FPointerEvent& MouseEv
 	SGraphNode::OnMouseLeave(MouseEvent);
 }
 
-void SEdNode_MounteaDialogueGraphNode::MoveTo(const FVector2f& NewPosition, FNodeSet& NodeFilter, bool bMarkDirty)
+void SEdNode_MounteaDialogueGraphNode::MoveTo(const FVector2D& NewPosition, FNodeSet& NodeFilter, bool bMarkDirty)
 {
-	FVector2f adjustedPosition = NewPosition;
+	FVector2D adjustedPosition = NewPosition;
 
 	const UEdNode_MounteaDialogueGraphNode* dialogueNode = Cast<UEdNode_MounteaDialogueGraphNode>(GraphNode);
 	float requiredTopY = 0.0f;
 	if (dialogueNode && MounteaDialogueNodeSpacingUtils::ComputeRequiredChildTopY(dialogueNode, requiredTopY))
-		adjustedPosition.Y = FMath::Max(adjustedPosition.Y, requiredTopY);
+		adjustedPosition.Y = FMath::Max<double>(adjustedPosition.Y, requiredTopY);
 
 	SGraphNode::MoveTo(adjustedPosition, NodeFilter, bMarkDirty);
 
