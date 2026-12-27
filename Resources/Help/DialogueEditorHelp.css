@@ -31,6 +31,7 @@
 	--space-5: 1.25rem;
 	--space-6: 1.5rem;
 	--space-7: 2rem;
+	--space-8: 2.5rem;
 	--radius-card: 0.625rem;
 	--radius-pill: 999px;
 	--radius-button: 0.5rem;
@@ -65,12 +66,30 @@ body {
 	font-size: var(--font-size-base);
 }
 
+html {
+	scrollbar-gutter: stable;
+}
+
 body {
 	padding: var(--space-5);
 }
 
+/* Page-level scrollbar. A width without track/thumb colours renders an invisible bar. */
 ::-webkit-scrollbar {
 	width: var(--size-scrollbar);
+}
+
+::-webkit-scrollbar-track {
+	background: var(--code-bg);
+}
+
+::-webkit-scrollbar-thumb {
+	background: var(--accent);
+	border-radius: var(--radius-scroll);
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: var(--text-muted);
 }
 
 a {
@@ -78,6 +97,16 @@ a {
 	font-weight: 700;
 	text-decoration: underline;
 	text-underline-offset: var(--space-1);
+}
+
+/* Explicit link cursor. Links use href="#" plus data attributes, and every element inside a link
+   inherits the pointer, so the embedded editor browser never falls back to the text or arrow cursor mid-link. */
+a,
+a *,
+[data-mds-type],
+[data-mds-type] *,
+[data-toggle] {
+	cursor: pointer;
 }
 
 h1,
@@ -169,15 +198,23 @@ hr {
 
 /* ==================== CORE DOC LAYOUT ==================== */
 .doc-page {
-	display: grid;
-	grid-template-rows: auto 1fr auto;
-	height: 95svh;
+	display: block;
+	height: auto;
+	min-height: 95svh;
 	margin: 0 auto;
 	inline-size: 100%;
 	padding: var(--space-6);
 	border: 1px solid var(--page-border);
 	border-radius: var(--radius-page);
 	background: var(--doc-page);
+	overflow: visible;
+}
+
+.doc-content {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-5);
+	min-height: 0;
 }
 
 header {
@@ -322,6 +359,7 @@ header {
 }
 
 .ui-scroll-y,
+.doc-content,
 .setup-table-scroll,
 .validation-results-scroll,
 .validation-list--scroll,
@@ -330,9 +368,12 @@ header {
 	overflow-y: auto;
 	overflow-x: hidden;
 	overscroll-behavior: contain;
+	/* Reserve the scrollbar lane so content does not shift when a scrollbar appears. */
+	scrollbar-gutter: stable;
 }
 
 .ui-scroll-y::-webkit-scrollbar,
+.doc-content::-webkit-scrollbar,
 .setup-table-scroll::-webkit-scrollbar,
 .validation-results-scroll::-webkit-scrollbar,
 .validation-list--scroll::-webkit-scrollbar,
@@ -342,21 +383,32 @@ header {
 }
 
 .ui-scroll-y::-webkit-scrollbar-track,
+.doc-content::-webkit-scrollbar-track,
 .setup-table-scroll::-webkit-scrollbar-track,
 .validation-results-scroll::-webkit-scrollbar-track,
 .validation-list--scroll::-webkit-scrollbar-track,
 .validation-fold .validation-list::-webkit-scrollbar-track {
-	background: transparent;
+	background: var(--code-bg);
 	border-radius: var(--radius-scroll);
 }
 
 .ui-scroll-y::-webkit-scrollbar-thumb,
+.doc-content::-webkit-scrollbar-thumb,
 .setup-table-scroll::-webkit-scrollbar-thumb,
 .validation-results-scroll::-webkit-scrollbar-thumb,
 .validation-list--scroll::-webkit-scrollbar-thumb,
 .validation-fold .validation-list::-webkit-scrollbar-thumb {
-	background: var(--page-border);
+	background: var(--accent);
 	border-radius: var(--radius-scroll);
+}
+
+.ui-scroll-y::-webkit-scrollbar-thumb:hover,
+.doc-content::-webkit-scrollbar-thumb:hover,
+.setup-table-scroll::-webkit-scrollbar-thumb:hover,
+.validation-results-scroll::-webkit-scrollbar-thumb:hover,
+.validation-list--scroll::-webkit-scrollbar-thumb:hover,
+.validation-fold .validation-list::-webkit-scrollbar-thumb:hover {
+	background: var(--text-muted);
 }
 
 /* ==================== FULLSCREEN SHELL ==================== */
@@ -372,6 +424,7 @@ header {
 	block-size: 100vh;
 	max-block-size: 100vh;
 	overflow: hidden;
+	scrollbar-gutter: auto;
 	background: var(--page-bg);
 }
 
@@ -516,6 +569,88 @@ body.help-page-body--fullscreen::before {
 	color: var(--status-error-fg);
 }
 
+/* ==================== INVENTORY LEGACY HELP BLOCKS ==================== */
+.endpoint {
+	margin: var(--space-3) 0;
+	border: 1px solid var(--page-border);
+	border-radius: var(--radius-card);
+	background: var(--panel);
+	overflow: hidden;
+}
+
+.endpoint-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3);
+	padding: var(--space-3) var(--space-4);
+	border-bottom: 1px solid var(--page-border);
+}
+
+.path {
+	min-width: 0;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	font-size: var(--font-size-sm);
+	color: var(--text-muted);
+	word-break: break-word;
+}
+
+.method {
+	display: inline-flex;
+	align-items: center;
+	flex: 0 0 auto;
+	padding: var(--space-1) var(--space-3);
+	border: 1px solid var(--page-border);
+	border-radius: var(--radius-pill);
+	font-size: var(--font-size-xs);
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+}
+
+.method.get {
+	color: var(--status-success-fg);
+	border-color: var(--status-success-border);
+	background: var(--status-success-bg);
+}
+
+.method.post {
+	color: var(--status-error-fg);
+	border-color: var(--status-error-border);
+	background: var(--status-error-bg);
+}
+
+.endpoint-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: var(--size-action-height);
+	padding: var(--space-1) var(--space-3);
+	border: 1px solid var(--page-border);
+	border-radius: var(--radius-button);
+	background: var(--code-bg);
+	color: var(--text);
+	font-size: var(--font-size-xs);
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.endpoint-toggle:hover,
+.endpoint-toggle:focus-visible {
+	border-color: var(--accent);
+	outline: none;
+}
+
+.endpoint-body {
+	display: none;
+	padding: var(--space-4);
+	font-size: var(--font-size-sm);
+}
+
+.endpoint-body.open {
+	display: block;
+}
+
 /* ==================== VALIDATION PAGE OVERRIDES ==================== */
 .doc-page.validation-page {
 	display: grid;
@@ -546,6 +681,8 @@ body.help-page-body--fullscreen::before {
 
 .validation-results-scroll {
 	display: flex;
+	flex: 1 1 auto;
+	min-height: 0;
 	flex-direction: column;
 	gap: var(--space-1);
 	padding: var(--space-4) var(--space-5);
@@ -665,7 +802,7 @@ body.help-page-body--fullscreen::before {
 }
 
 /* ==================== RESPONSIVE ==================== */
-@media (max-width: var(--breakpoint-md)) {
+@media (max-width: 53.75rem) {
 	body {
 		padding: var(--space-4);
 	}

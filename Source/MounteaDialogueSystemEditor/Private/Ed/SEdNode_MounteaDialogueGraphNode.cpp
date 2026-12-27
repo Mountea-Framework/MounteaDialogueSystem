@@ -1,4 +1,13 @@
-// Copyright Dominik Pavlicek 2023. All Rights Reserved.
+// Copyright (C) 2026 Dominik (Pavlicek) Morse. All rights reserved.
+//
+// Developed for the Mountea Framework as a free tool. This solution is provided
+// for use and sharing without charge. Redistribution is allowed under the following conditions:
+//
+// - You may use this solution in commercial products, provided the product is not 
+//   this solution itself (or unless significant modifications have been made to the solution).
+// - You may not resell or redistribute the original, unmodified solution.
+//
+// For more information, visit: https://mountea.tools
 
 #include "Ed/SEdNode_MounteaDialogueGraphNode.h"
 
@@ -138,9 +147,9 @@ void SEdNode_MounteaDialogueGraphNode::OnMouseLeave(const FPointerEvent& MouseEv
 	SGraphNode::OnMouseLeave(MouseEvent);
 }
 
-void SEdNode_MounteaDialogueGraphNode::MoveTo(const FVector2D& NewPosition, FNodeSet& NodeFilter, bool bMarkDirty)
+void SEdNode_MounteaDialogueGraphNode::MoveTo(const FVector2f& NewPosition, FNodeSet& NodeFilter, bool bMarkDirty)
 {
-	FVector2D adjustedPosition = NewPosition;
+	FVector2f adjustedPosition = NewPosition;
 
 	const UEdNode_MounteaDialogueGraphNode* dialogueNode = Cast<UEdNode_MounteaDialogueGraphNode>(GraphNode);
 	float requiredTopY = 0.0f;
@@ -148,6 +157,14 @@ void SEdNode_MounteaDialogueGraphNode::MoveTo(const FVector2D& NewPosition, FNod
 		adjustedPosition.Y = FMath::Max(adjustedPosition.Y, requiredTopY);
 
 	SGraphNode::MoveTo(adjustedPosition, NodeFilter, bMarkDirty);
+
+	// bMarkDirty is only set when the drag is committed (inside its transaction): this is the one place
+	// where node positions intentionally re-derive option order. Cost is O(V+E) and only writes real changes.
+	if (bMarkDirty && dialogueNode)
+	{
+		if (UEdGraph_MounteaDialogueGraph* dialogueEdGraph = dialogueNode->GetDialogueGraphEdGraph())
+			dialogueEdGraph->ReorderFromPositions();
+	}
 }
 
 void SEdNode_MounteaDialogueGraphNode::UpdateGraphNode()
@@ -162,7 +179,7 @@ void SEdNode_MounteaDialogueGraphNode::UpdateGraphNode()
 	SetupErrorReporting();
 	ContentScale.Bind(this, &SGraphNode::GetContentScale);
 
-	const FVector2D nodeSizeHint = GetNodeSizeHint();
+	const FVector2f nodeSizeHint = GetNodeSizeHint();
 
 	GetOrAddSlot(ENodeZone::Center)
 	[
@@ -856,11 +873,11 @@ FLinearColor SEdNode_MounteaDialogueGraphNode::GetAccentColor() const
 	return FMounteaDialogueGraphVisualTokens::GetNodeAccentColor(edNode->DialogueGraphNode);
 }
 
-FVector2D SEdNode_MounteaDialogueGraphNode::GetNodeSizeHint() const
+FVector2f SEdNode_MounteaDialogueGraphNode::GetNodeSizeHint() const
 {
 	const UEdNode_MounteaDialogueGraphNode* edNode = Cast<UEdNode_MounteaDialogueGraphNode>(GraphNode);
 	if (!edNode || !edNode->DialogueGraphNode)
-		return FVector2D(250.0f, 124.0f);
+		return FVector2f(250.0f, 124.0f);
 
 	return FMounteaDialogueGraphVisualTokens::GetNodeSizeHint(edNode->DialogueGraphNode);
 }

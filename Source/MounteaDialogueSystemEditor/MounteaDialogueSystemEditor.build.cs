@@ -6,7 +6,7 @@ public class MounteaDialogueSystemEditor : ModuleRules
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 		bLegacyPublicIncludePaths = false;
-		ShadowVariableWarningLevel = WarningLevel.Error;
+		CppCompileWarningSettings.ShadowVariableWarningLevel = WarningLevel.Error;
 		
 		PrecompileForTargets = PrecompileTargetsType.None;
 		bPrecompile = false;

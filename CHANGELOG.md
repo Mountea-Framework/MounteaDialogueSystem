@@ -1,8 +1,111 @@
-Current Version: 2.0.3.54
+Current Version: 3.0.3.56
 
 # Changelog
 
 All notable changes to this project will be documented in this file.
+
+** Version 3.0.3**
+### Added
+> - Added new features to Toolbar menu
+> - Added dependency on CommonUI
+> - Added `Layered` Auto Arrange: asynchronous (progress + Cancel, the dialogue editor is locked while it runs), routed orthogonal connections, one control slot per connection. Cancel applies the latest complete, validated arrangement as one undoable change
+
+### Changed
+> - Updated Toolbar menu
+> - Changed version validation process to match against Major, Minor and Hotfix values
+> - **Behaviour change:** a row with `Stopping` execution mode now plays, then finishes the whole Node (rows after it are skipped). Previously the `Stopping` row itself was never shown. Dialogues that used a `Stopping` row as an invisible terminator now show that row
+
+### Fixed
+> - Fixed Auto Arrange freezing or crashing on graphs with shared descendants, cycles, self-loops or parallel connections; `Tree` and `Force Directed` are retired and resolve to `Layered`
+> - Fixed Slate spline subdivision running away on very large (but finite) graph coordinates: connections are now drawn as bounded, clipped polylines
+> - Fixed option order (`ExecutionOrder`) being recalculated from node positions on every edit, rebuild and undo; it now only changes when nodes are moved manually, and never when arranging
+> - Guid validation ignored for builds
+> - Fixed Crash when `ActiveDialogueParticipant` is nullptr
+> - Fixed `FDialogueStartRequest::DialogueGraph` override: the dialogue failed right after starting because the manager could not resolve nodes of a graph no participant owns
+> - Fixed requests with a stale or invalid session GUID closing the dialogue that is running; they are now refused without failing the session
+> - Fixed a row followed by a row with `Default` execution mode stalling its Node
+> - Fixed Graph Decorators of the running graph: nodes now inherit decorators from their own graph, so a start-request override graph and Open Child Graph targets run their own Graph Decorators (previously the main participant's graph decorators ran, and the running graph's were never initialized). Each graph entered during a dialogue is initialized on entry and cleaned up when the dialogue ends
+
+**Version 3.0.2**
+### Fixed
+> - Fixed issue with Dialogue Plugin blocking reimport
+> - Fixed Dialogue `mnteadlg` file import errors
+
+### Changed
+> - Focusable interface is now driven by native `Is Focusable` variable
+
+**Version 3.0.0**
+### Added
+> - Custom Nodes for whole Dialogue System
+> - `Fix Mountea Nodes` option
+>   - Editor only `EXPERIMENTAL` feature that should fix broken Nodes
+>   - This feature is based on `nodes_replacement.json` file that can be udpated, editor and downloaded from Editor Settings
+> - World Space UI support
+> - NPC Dialogues
+>   - Environmental Dialogue where, for example, 2 NPCs talk about weather without any Player Interaction
+> - Graph PIE Focus to see Active Node and progress per NPC per Client
+> - Added Dialogue Manager Actor that can be placed in World
+>   - This Actor is used for Environmental Dialogues
+> - Keyboard/Gamepad selection in UI
+
+### Fixed
+> - Custom Nodes are now fully integrated even for Interfaces
+> - Dialogue Data are now trully replicated
+> - Listen Server is now viable option, fixed Client 1+ bug with UI and Sound
+
+### Changed
+> - Complete Source Code refactoring
+>   - Major code improvements in stability and readibility
+> - All functions are now in `Statics` libraries, including generic HUD Statics
+> - Dialogue Settings (Gameplay) are now stored in `Config` DataAsset
+>   - This will break existing settings, however, this approach offers easier loading
+>   - This approach also enables custom settings by making custom Config class
+> - Content Browser menu is updated
+> - Main Ribbon menu button has been updated, now including links to YouTube channel and even links to Settings
+
+**Version 2.0.4**
+### Added
+> - Graph Scoped Decorators
+>   - Enables decorators to be scoped to run only when Graph starts
+>   - Helps prevent unintended effects across multiple nodes
+> - Option to Enable logging channels
+>   - Allows selective activation of logging channels for better debugging
+>   - NetMode logging information
+>     - Additional logging details to track network replication states
+> - Execution order to Nodes
+>   - Nodes now have explicit execution order control
+>   - Ensures predictable flow in complex dialogue graphs
+> - New Delay Node `VERY EXPERIMENTAL`
+>   - Introduces a pause in Graph execution
+>   - Currently experimental, use with caution!
+> - Hidden variables for StartNode, ReturnToNode, and DelayNode in graph editor
+>   - Hidden in editor to reduce visual clutter
+> - Toolbar Button updated with Dialogue buttons separated from Interaction ones
+> - Decorators now have `Blacklisted Node`, showing an error message if attached to such
+>   - Prevents decorators from attaching to incompatible nodes
+
+### Fixed
+> - Decorators evaluation (First Time Only)
+>   - Fixed issue with decorators not evaluating correctly for `OnlyOnce` type of Decorators
+> - Graph Validation
+>   - Improved validation to catch more potential issues
+>   - Graph errors are now shown in PIE, too
+> - `IsValid` function to validate DialogueRow
+>   - Function now properly checks DialogueRow for validity
+> - OptionsContainer not propagating OptionClass properly
+>   - Now correctly propagates the `OptionClass`
+> - `PIE` bug where engine crashed when hovered over Node in Graph (while in breakpoint)
+>   - Resolved crash occurring during debugging in Play-In-Editor (PIE)
+> - `PIE` bug where Node title was not visible in Graph (while in breakpoint)
+>   - Node titles now remain visible during debugging in PIE
+
+### Changed
+> - Graph connection visual
+>   - Improved visuals for connections between nodes.
+> - Sorting algorithm to respect Execution Order
+>   - Algorithm updated to ensure nodes follow the correct execution sequence.
+> - Enabled (almost) 0s dialogue durations
+>   - Allows rapid transitions with very short or nearly zero-duration dialogues.
 
 **Version 2.0.3**
 ### Added 
