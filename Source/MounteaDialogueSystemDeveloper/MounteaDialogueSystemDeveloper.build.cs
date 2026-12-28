@@ -4,37 +4,43 @@ public class MounteaDialogueSystemDeveloper : ModuleRules
 {
 	public MounteaDialogueSystemDeveloper(ReadOnlyTargetRules Target) : base(Target)
 	{
-		PCHUsage = ModuleRules.PCHUsageMode.UseExplicitOrSharedPCHs;
+		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
+		bLegacyPublicIncludePaths = false;
+		CppCompileWarningSettings.ShadowVariableWarningLevel = WarningLevel.Error;
 
-		PublicDependencyModuleNames.AddRange(
+		// Everything used by headers in Public, so other modules only need to depend on this one.
+		PublicDependencyModuleNames.AddRange
+		(
 			new string[]
 			{
-				"Core", 
-				"BlueprintGraph"
-			}
-		);
-
-		PrivateDependencyModuleNames.AddRange(
-			new string[]
-			{
+				"BlueprintGraph",
+				"Core",
 				"CoreUObject",
-				"Projects",
 				"Engine",
-				"Slate",
-				"SlateCore", 
-				"MounteaDialogueSystem", 
+				"Projects"
 			}
 		);
 
-		if (Target.bBuildEditor == true) 
+		PrivateDependencyModuleNames.AddRange
+		(
+			new string[]
+			{
+				"MounteaDialogueSystem",
+				"Slate",
+				"SlateCore"
+			}
+		);
+
+		if (Target.bBuildEditor)
 		{
-			PrivateDependencyModuleNames.AddRange(
+			PrivateDependencyModuleNames.AddRange
+			(
 				new string[]
 				{
-					"EditorStyle",
-					"BlueprintGraph",
 					"ApplicationCore",
+					"EditorStyle",
 					"GraphEditor",
+					"UnrealEd"
 				}
 			);
 		}

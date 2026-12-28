@@ -8,10 +8,6 @@ public class MounteaDialogueSystemEditor : ModuleRules
 		bLegacyPublicIncludePaths = false;
 		CppCompileWarningSettings.ShadowVariableWarningLevel = WarningLevel.Error;
 		
-		PrecompileForTargets = PrecompileTargetsType.None;
-		bPrecompile = false;
-		bUsePrecompiled = false;
-		
 		// Add the zip library
 		PublicIncludePaths.Add(System.IO.Path.Combine(ModuleDirectory, "ThirdParty", "zip"));
 		PrivateIncludePaths.Add(System.IO.Path.Combine(ModuleDirectory, "ThirdParty", "md4c"));
@@ -35,6 +31,7 @@ public class MounteaDialogueSystemEditor : ModuleRules
 				"Engine", 
 				"UnrealEd",
 				"AssetTools",
+				"HTTP",
 			}
 		);
 		
@@ -44,7 +41,6 @@ public class MounteaDialogueSystemEditor : ModuleRules
 			{
 				"MounteaDialogueSystem",
 
-				"AssetTools",
 				"Slate",
 				"SlateCore",
 				"GraphEditor",
@@ -59,7 +55,6 @@ public class MounteaDialogueSystemEditor : ModuleRules
 				"Projects", 
 				
 				"WebBrowser",
-				"HTTP", 
 				"Json", 
 				"JsonUtilities",
 				
