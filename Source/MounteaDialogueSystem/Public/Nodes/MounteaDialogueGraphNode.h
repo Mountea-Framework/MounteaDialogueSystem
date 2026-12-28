@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "GameplayTagContainer.h"
 #include "Decorators/MounteaDialogueDecoratorBase.h"
+#include "EdGraph/EdGraphPin.h"
 #include "Interfaces/Core/MounteaDialogueTickableObject.h"
 #include "Interfaces/Nodes/MounteaDialogueGraphNodeInterface.h"
 #include "MounteaDialogueGraphNode.generated.h"
